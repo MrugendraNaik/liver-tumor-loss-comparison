@@ -1,0 +1,27 @@
+# medical images and data (never commit; download them from the original sources)
+*.nii
+*.nii.gz
+*.dcm
+*.nrrd
+*.mha
+LiTS/
+data/
+cache/
+
+# model weights (share through a GitHub Release instead)
+*.pth
+*.pt
+*.ckpt
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+.ipynb_checkpoints/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
