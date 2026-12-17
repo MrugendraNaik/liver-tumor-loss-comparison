@@ -108,6 +108,34 @@ Figures of example slices (CT, reference and prediction) for the external set:
 python render_examples.py --images <CT folder> --labels <label folder> --pred <prediction folder> --cases 1043 1082 --out figures
 ```
 
+
+
+## External validation (TCIA Colorectal-Liver-Metastases)
+
+The Focal Tversky models were tested on the Colorectal-Liver-Metastases collection
+(Memorial Sloan Kettering Cancer Center; contrast-enhanced portal venous phase CT),
+which was never used during training or development. Each scan is segmented by all five
+fold models, their softmax probabilities are averaged, the largest connected liver+tumor
+component is kept, and the result is scored in the original image space at native voxel
+spacing. The reference masks are the expert liver and tumor segmentations; the liver vessels
+are not counted as liver.
+
+1. Download the collection from TCIA (https://doi.org/10.7937/QXK2-QG03) with the NBIA Data Retriever.
+2. Train the five Focal Tversky folds (`python train.py --loss focaltversky`) or download the
+   trained models from the release, and put them in `D:\LIVERLAST\results\focaltversky\fold_k\last.pth`.
+3. Set the paths at the top of `run_crlm.bat`, then run:
+
+       run_crlm.bat inspect      (optional: lists the segment names found)
+       run_crlm.bat              (conversion, prediction and scoring)
+
+| Scans | Liver DSC | Liver∪tumor DSC | Tumor DSC (per case) | Tumor DSC (global) |
+|---|---|---|---|---|
+| 184 | 0.9454 | 0.9491 | 0.6132 | 0.779 |
+
+Per-case and summary scores are in [`results/external/`](results/external/).
+
+
+
 ## Repository contents
 
 | File | Purpose |
@@ -120,6 +148,10 @@ python render_examples.py --images <CT folder> --labels <label folder> --pred <p
 | `render_examples.py` | example-slice figures |
 | `run_all.bat` | runs every loss and fold, then the statistics |
 | `results/` | per-case CSVs and training histories from the paper's runs |
+| `convert_crlm.py` | converts the TCIA DICOM scans and expert segmentations to NIfTI |
+| `predict_test.py` | five-fold ensemble inference with largest-connected-component post-processing |
+| `score_external.py` | scores the external predictions at native resolution |
+| `run_crlm.bat` | runs the whole external test |
 
 ## Citation
 
