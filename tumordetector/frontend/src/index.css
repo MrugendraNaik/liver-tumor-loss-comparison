@@ -1,0 +1,38 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-liver: #0284c7;
+  --color-tumor: #e11d48;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-slate-50 text-slate-900 antialiased;
+}
+
+/* Numeric columns line up only when the digits share a width. */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* The viewer's slice scrubber, styled consistently across engines. */
+input[type='range'] {
+  @apply h-1.5 w-full cursor-pointer appearance-none rounded-full bg-slate-700;
+}
+input[type='range']::-webkit-slider-thumb {
+  @apply h-4 w-4 appearance-none rounded-full bg-sky-400 shadow ring-2 ring-slate-900;
+}
+input[type='range']::-moz-range-thumb {
+  @apply h-4 w-4 appearance-none rounded-full border-0 bg-sky-400 shadow ring-2 ring-slate-900;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

@@ -135,6 +135,13 @@ are not counted as liver.
 Per-case and summary scores are in [`results/external/`](results/external/).
 
 
+## Demo application
+
+[`tumordetector/`](tumordetector/) is a clinician-facing web application (FastAPI backend,
+React frontend) that runs the five Focal Tversky models from this paper: upload a CT volume
+and get the liver and tumour segmentation, volumes, tumour burden, a lesion table and a PDF
+report. See [`tumordetector/README.md`](tumordetector/README.md) for setup.
+
 
 ## Repository contents
 
@@ -152,6 +159,7 @@ Per-case and summary scores are in [`results/external/`](results/external/).
 | `predict_test.py` | five-fold ensemble inference with largest-connected-component post-processing |
 | `score_external.py` | scores the external predictions at native resolution |
 | `run_crlm.bat` | runs the whole external test |
+| `tumordetector/` | web application running the paper's models |
 
 ## Citation
 

@@ -1,0 +1,34 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Node / frontend build
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# Uploaded scans and their results - patient data, never commit
+data/
+
+# Model weights: shared through the GitHub Release, not the repository
+models/*.pth
+*.pth
+*.pt
+
+# Medical images
+*.nii
+*.nii.gz
+*.dcm
+
+# Local tool folders and logs
+.claude/
+.code-review-graph/
+.vscode/
+.idea/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+.env
